@@ -21,7 +21,7 @@
     .grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;place-items:center;}
     .control-section{margin-bottom:12px}
     .control-section h4{margin:0 0 8px 0}
-    textarea, input[type="text"], select{width:100%;padding:8px;border:1px solid #d7e0ee;border-radius:6px}
+    textarea, input[type="text"], select{width:100%;padding:8px;border:1px solid #d7e0ee;border-radius:6px;height:150px;}
     button{padding:8px 12px;border-radius:6px;border:none;cursor:pointer;background:#4caf50;color:#fff}
     button.ghost{background:#2196f3}
     button.danger{background:#f44336}
@@ -55,8 +55,8 @@
     </div>
 
     <div class="tabs">
-        <button class="tab active" id="tab-unidades">🏢 Unidades CPA/CICOM</button>
-        <button class="tab" id="tab-municipios">🌍 Municípios do Amazonas</button>
+        <button class="tab active" id="tab-unidades">🏢 UNIDADES</button>
+        <button class="tab" id="tab-municipios">🌍 MUNICÍPIOS</button>
     </div>
 
     <div class="content" id="content-unidades">
@@ -71,50 +71,48 @@
                 </div>
             </div>
 
-            <div class="grid-3">
-                <div class="control-section">
-                    <h4>➕ Adicionar Nova Unidade</h4>
-                    <div style="display:flex;gap:8px">
-                        <input id="novaUnidade" placeholder="Digite nome da unidade..." />
-                        <button onclick="adicionarUnidade()">Adicionar</button>
-                    </div>
-                    <div style="margin-top:8px">
-                        <button class="ghost" onclick="ordenarAlfabeticamente('unidades')">📝 Ordenar A-Z</button>
-                    </div>
+            <div class="control-section">
+                <h4>➕ Adicionar Nova Unidade</h4>
+                <div style="display:flex;gap:8px">
+                    <input id="novaUnidade" placeholder="Digite nome da unidade..." />
+                    <button onclick="adicionarUnidade()">Adicionar</button>
+                </div>
+                <div style="margin-top:8px">
+                    <button class="ghost" onclick="ordenarAlfabeticamente('unidades')">📝 Ordenar A-Z</button>
+                </div>
+            </div>
+
+            <div class="control-section">
+                <h4>📋 Cole as unidades que montaram</h4>
+                <textarea id="unidadesMontadas" placeholder="Cole aqui (aceita linhas, vírgulas e ; )"></textarea>
+                <div style="margin-top:8px;display:flex;gap:8px">
+                    <button onclick="processarUnidades()">🔄 Processar</button>
+                    <button class="danger" onclick="limparDados('unidades')">🗑️ Limpar</button>
+                </div>
+            </div>
+
+            <div class="control-section">
+                <h4>⚙️ Opções de comparação / export</h4>
+                <div class="small" style="margin-bottom:6px">Delimitador de entrada (detectar automaticamente também):</div>
+                <div class="format-options" style="margin-bottom:8px">
+                    <button class="format-btn active" id="inputDetectUn" onclick="setInputMode('unidades','auto', this)">Auto</button>
+                    <button class="format-btn" onclick="setInputMode('unidades','newline', this)">Linha</button>
+                    <button class="format-btn" onclick="setInputMode('unidades','comma', this)">Vírgula</button>
+                    <button class="format-btn" onclick="setInputMode('unidades','semicolon', this)">;</button>
                 </div>
 
-                <div class="control-section">
-                    <h4>📋 Cole as unidades que montaram</h4>
-                    <textarea id="unidadesMontadas" placeholder="Cole aqui (aceita linhas, vírgulas e ; )"></textarea>
-                    <div style="margin-top:8px;display:flex;gap:8px">
-                        <button onclick="processarUnidades()">🔄 Processar</button>
-                        <button class="danger" onclick="limparDados('unidades')">🗑️ Limpar</button>
-                    </div>
+                <div class="small" style="margin-bottom:6px">Exportar com caixa de texto:</div>
+                <div style="display:flex;gap:8px;margin-bottom:8px">
+                    <label class="inline"><input type="radio" name="caseUn" value="original" checked /> Como digitado</label>
+                    <label class="inline"><input type="radio" name="caseUn" value="title" /> Primeira Maiúscula</label>
+                    <label class="inline"><input type="radio" name="caseUn" value="upper" /> TODO MAIÚSCULO</label>
+                    <label class="inline"><input type="radio" name="caseUn" value="lower" /> tudo minúsculo</label>
                 </div>
 
-                <div class="control-section">
-                    <h4>⚙️ Opções de comparação / export</h4>
-                    <div class="small" style="margin-bottom:6px">Delimitador de entrada (detectar automaticamente também):</div>
-                    <div class="format-options" style="margin-bottom:8px">
-                        <button class="format-btn active" id="inputDetectUn" onclick="setInputMode('unidades','auto', this)">Auto</button>
-                        <button class="format-btn" onclick="setInputMode('unidades','newline', this)">Linha</button>
-                        <button class="format-btn" onclick="setInputMode('unidades','comma', this)">Vírgula</button>
-                        <button class="format-btn" onclick="setInputMode('unidades','semicolon', this)">;</button>
-                    </div>
-
-                    <div class="small" style="margin-bottom:6px">Exportar com caixa de texto:</div>
-                    <div style="display:flex;gap:8px;margin-bottom:8px">
-                        <label class="inline"><input type="radio" name="caseUn" value="original" checked /> Como digitado</label>
-                        <label class="inline"><input type="radio" name="caseUn" value="title" /> Primeira Maiúscula</label>
-                        <label class="inline"><input type="radio" name="caseUn" value="upper" /> TODO MAIÚSCULO</label>
-                        <label class="inline"><input type="radio" name="caseUn" value="lower" /> tudo minúsculo</label>
-                    </div>
-
-                    <div class="small" style="margin-bottom:6px">Layout de exportação:</div>
-                    <div style="display:flex;gap:8px;margin-bottom:8px">
-                        <label class="inline"><input type="radio" name="layoutUn" value="lado" checked /> Lado a lado (CSV)</label>
-                        <label class="inline"><input type="radio" name="layoutUn" value="sequencial" /> Um abaixo do outro</label>
-                    </div>
+                <div class="small" style="margin-bottom:6px">Layout de exportação:</div>
+                <div style="display:flex;gap:8px;margin-bottom:8px">
+                    <label class="inline"><input type="radio" name="layoutUn" value="lado" checked /> Lado a lado (CSV)</label>
+                    <label class="inline"><input type="radio" name="layoutUn" value="sequencial" /> Um abaixo do outro</label>
                 </div>
             </div>
         </div>
@@ -184,7 +182,7 @@
             </div>
 
             <div class="grid-2">
-                <div class="control-section" style="width:100%">
+                <div class="control-section" style="grid-column: span 2; width:100%;">
                     <h4>📋 Cole os municípios que informaram produtividade</h4>
                     <textarea id="municipiosInformaram" placeholder="Cole aqui (aceita linhas, vírgulas e ; )"></textarea>
                     <div style="margin-top:8px;display:flex;gap:8px">
@@ -192,30 +190,30 @@
                         <button class="danger" onclick="limparDados('municipios')">🗑️ Limpar</button>
                     </div>
                 </div>
+            </div>
 
-                <div class="control-section" style="width:100%">
-                    <h4>⚙️ Opções de comparação / export</h4>
-                    <div class="small" style="margin-bottom:6px">Delimitador de entrada:</div>
-                    <div class="format-options" style="margin-bottom:8px">
-                        <button class="format-btn active" id="inputDetectMun" onclick="setInputMode('municipios','auto', this)">Auto</button>
-                        <button class="format-btn" onclick="setInputMode('municipios','newline', this)">Linha</button>
-                        <button class="format-btn" onclick="setInputMode('municipios','comma', this)">Vírgula</button>
-                        <button class="format-btn" onclick="setInputMode('municipios','semicolon', this)">;</button>
-                    </div>
+            <div class="control-section">
+                <h4>⚙️ Opções de comparação / export</h4>
+                <div class="small" style="margin-bottom:6px">Delimitador de entrada:</div>
+                <div class="format-options" style="margin-bottom:8px">
+                    <button class="format-btn active" id="inputDetectMun" onclick="setInputMode('municipios','auto', this)">Auto</button>
+                    <button class="format-btn" onclick="setInputMode('municipios','newline', this)">Linha</button>
+                    <button class="format-btn" onclick="setInputMode('municipios','comma', this)">Vírgula</button>
+                    <button class="format-btn" onclick="setInputMode('municipios','semicolon', this)">;</button>
+                </div>
 
-                    <div class="small" style="margin-bottom:6px">Exportar com caixa de texto:</div>
-                    <div style="display:flex;gap:8px;margin-bottom:8px">
-                        <label class="inline"><input type="radio" name="caseMun" value="original" checked /> Como digitado</label>
-                        <label class="inline"><input type="radio" name="caseMun" value="title" /> Primeira Maiúscula</label>
-                        <label class="inline"><input type="radio" name="caseMun" value="upper" /> TODO MAIÚSCULO</label>
-                        <label class="inline"><input type="radio" name="caseMun" value="lower" /> tudo minúsculo</label>
-                    </div>
+                <div class="small" style="margin-bottom:6px">Exportar com caixa de texto:</div>
+                <div style="display:flex;gap:8px;margin-bottom:8px">
+                    <label class="inline"><input type="radio" name="caseMun" value="original" checked /> Como digitado</label>
+                    <label class="inline"><input type="radio" name="caseMun" value="title" /> Primeira Maiúscula</label>
+                    <label class="inline"><input type="radio" name="caseMun" value="upper" /> TODO MAIÚSCULO</label>
+                    <label class="inline"><input type="radio" name="caseMun" value="lower" /> tudo minúsculo</label>
+                </div>
 
-                    <div class="small" style="margin-bottom:6px">Layout de exportação:</div>
-                    <div style="display:flex;gap:8px;margin-bottom:8px">
-                        <label class="inline"><input type="radio" name="layoutMun" value="lado" checked /> Lado a lado</label>
-                        <label class="inline"><input type="radio" name="layoutMun" value="sequencial" /> Um abaixo do outro</label>
-                    </div>
+                <div class="small" style="margin-bottom:6px">Layout de exportação:</div>
+                <div style="display:flex;gap:8px;margin-bottom:8px">
+                    <label class="inline"><input type="radio" name="layoutMun" value="lado" checked /> Lado a lado</label>
+                    <label class="inline"><input type="radio" name="layoutMun" value="sequencial" /> Um abaixo do outro</label>
                 </div>
             </div>
 
@@ -270,17 +268,15 @@
 
 <script>
 /* ===================== DADOS BASE ===================== */
-// Unidades base (mantive sua lista)
 let unidadesBase = [
-    'CPA NORTE (SEDE)', '6 CICOM', '13 CICOM', '15 CICOM', '18 CICOM', '26 CICOM', '27 CICOM',
-    'CPA SUL (SEDE)', '1 CICOM', '2 CICOM', '3 CICOM', '7 CICOM', '24 CICOM',
-    'CPA LESTE (SEDE)', '4 CICOM', '9 CICOM', '11 CICOM', '14 CICOM', '25 CICOM', '28 CICOM', '29 CICOM', '30 CICOM',
-    'CPA OESTE (SEDE)', '5 CICOM', '8 CICOM', '19 CICOM', '20 CICOM', '21 CICOM',
-    'CPA C. SUL/C. OESTE (SEDE)', '10 CICOM', '12 CICOM', '16 CICOM', '17 CICOM', '22 CICOM', '23 CICOM',
+    'CPA NORTE', '6 CICOM', '13 CICOM', '15 CICOM', '18 CICOM', '26 CICOM', '27 CICOM',
+    'CPA SUL', '1 CICOM', '2 CICOM', '3 CICOM', '7 CICOM', '24 CICOM',
+    'CPA LESTE', '4 CICOM', '9 CICOM', '11 CICOM', '14 CICOM', '25 CICOM', '28 CICOM', '29 CICOM', '30 CICOM',
+    'CPA OESTE', '5 CICOM', '8 CICOM', '19 CICOM', '20 CICOM', '21 CICOM',
+    'CPA C. SUL/C. OESTE', '10 CICOM', '12 CICOM', '16 CICOM', '17 CICOM', '22 CICOM', '23 CICOM',
     'FT', 'BPTRAN', 'CPTUR', 'RMP', 'CICLO', 'ROCAM', 'CHOQUE', 'MARTE', 'RPMON', 'CIPCÃES', 'COE', 'BPAMB', 'CECOPOM', 'GRAER', 'BPG', 'NPPM'
 ];
 
-// Municípios do Amazonas
 const municipiosAmazonas = [
     'Alvarães', 'Amaturá', 'Anamã', 'Anori', 'Apuí', 'Atalaia do Norte', 'Autazes', 'Barcelos',
     'Barreirinha', 'Benjamin Constant', 'Beruri', 'Boa Vista do Ramos', 'Boca do Acre', 'Borba',
@@ -295,8 +291,7 @@ const municipiosAmazonas = [
 
 /* ===================== ESTADO / CONFIG ===================== */
 let inputMode = {unidades:'auto', municipios:'auto'};
-let exportSeparator = {unidades:'virgula', municipios:'virgula'}; // virgula | linha
-// inicializar UI
+let exportSeparator = {unidades:'virgula', municipios:'virgula'};
 document.getElementById('totalUnidades').textContent = unidadesBase.length;
 document.getElementById('totalMunicipios').textContent = municipiosAmazonas.length;
 document.getElementById('totalFaltam').textContent = unidadesBase.length;
@@ -457,16 +452,15 @@ function processarUnidades(){
         if(baseNorm[key]){
             matchedBase = baseNorm[key];
         } else {
-            // Heurística aprimorada: tenta encontrar correspondência parcial
-            const inputWords = key.split(' ').filter(word => word.length > 1); // Ignora palavras muito curtas
-            
-            for(const bnorm in baseNorm){
-                // Se a entrada contiver todas as palavras da base (em qualquer ordem)
-                const baseWords = bnorm.split(' ').filter(word => word.length > 1);
-                const isMatch = baseWords.every(word => inputWords.includes(word));
-                if (isMatch) {
-                    matchedBase = baseNorm[bnorm];
-                    break;
+            const inputWords = key.split(' ').filter(word => word.length > 1);
+            if(inputWords.length > 0) {
+                for(const bnorm in baseNorm){
+                    const baseWords = bnorm.split(' ').filter(word => word.length > 1);
+                    const isMatch = baseWords.every(word => inputWords.includes(word));
+                    if (isMatch) {
+                        matchedBase = baseNorm[bnorm];
+                        break;
+                    }
                 }
             }
         }
@@ -565,14 +559,15 @@ function processarMunicipios(){
         if(baseNorm[key]){
             matchedBase = baseNorm[key];
         } else {
-            // Heurística aprimorada para municípios
             const inputWords = key.split(' ').filter(word => word.length > 1);
-            for(const bnorm in baseNorm){
-                const baseWords = bnorm.split(' ').filter(word => word.length > 1);
-                const isMatch = baseWords.every(word => inputWords.includes(word));
-                if (isMatch) {
-                    matchedBase = baseNorm[bnorm];
-                    break;
+            if(inputWords.length > 0) {
+                for(const bnorm in baseNorm){
+                    const baseWords = bnorm.split(' ').filter(word => word.length > 1);
+                    const isMatch = baseWords.every(word => inputWords.includes(word));
+                    if (isMatch) {
+                        matchedBase = baseNorm[bnorm];
+                        break;
+                    }
                 }
             }
         }
@@ -650,14 +645,14 @@ function limparDados(tipo){
         document.getElementById('resultadoInformaramMun').textContent = '';
         document.getElementById('resultadoNaoInformaramMun').textContent = '';
         document.getElementById('resultadoDuplicadosMun').textContent = '';
-        document.getElementById('municipiosNaoReconhecidos').textContent = '';
+        document.getElementById('municipiosNaoReconhecidas').textContent = '';
     }
 }
 
 /* ===================== EXPORTAÇÃO / DOWNLOAD ===================== */
 function baixarExport(tipo){
     const gerarTxt = (tipo==='unidades') ? document.getElementById('chkTxtUn').checked : document.getElementById('chkTxtMun').checked;
-    const gerarCsv = (tipo==='unidades') ? document.getElementById('chkCsvUn').checked : false; // CSV desativado para municípios
+    const gerarCsv = (tipo==='unidades') ? document.getElementById('chkCsvUn').checked : false;
     const gerarDoc = (tipo==='unidades') ? document.getElementById('chkDocUn').checked : document.getElementById('chkDocMun').checked;
     const gerarPdf = (tipo==='unidades') ? document.getElementById('chkPdfUn').checked : document.getElementById('chkPdfMun').checked;
 
@@ -780,7 +775,6 @@ function downloadBlob(content, filename, mime){
     setTimeout(()=> URL.revokeObjectURL(url), 5000);
 }
 
-/* copiar resultados para clipboard */
 function copiarResultados(tipo){
     let text = '';
     if(tipo === 'unidades'){
@@ -795,7 +789,6 @@ function copiarResultados(tipo){
     navigator.clipboard.writeText(text).then(()=> alert('Resultados copiados para a área de transferência!')).catch(()=> alert('Não foi possível copiar (verifique permissões do navegador).'));
 }
 
-/* ===================== INICIALIZAÇÃO ===================== */
 window.onload = function(){
     inicializarTabelaUnidades();
     inicializarTabelaMunicipios();
